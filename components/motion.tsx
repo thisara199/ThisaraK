@@ -42,13 +42,6 @@ export function ScrollMotion() {
               scrub: 1,
             },
           });
-          ScrollTrigger.create({
-            trigger: ".distro-story",
-            start: "top 120px",
-            end: "+=100",
-            pin: ".distro-copy",
-            pinSpacing: false,
-          });
         });
       });
       cleanup = () => context.revert();

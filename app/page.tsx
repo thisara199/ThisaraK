@@ -1,3 +1,4 @@
+import { DistroLink } from "@/components/distro-link";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -143,6 +144,9 @@ export default function Home() {
             <ArrowLink href="/projects/distro">
               Inside the engineering
             </ArrowLink>
+            <div className="distro-live-link">
+              <DistroLink />
+            </div>
           </div>
           <DistroDemo />
         </div>

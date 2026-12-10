@@ -1,3 +1,4 @@
+import { SystemVisual } from "@/components/system-visual";
 import { Eyebrow, ArrowLink, Tags } from "@/components/ui";
 import { person, career } from "@/content/portfolio";
 export const metadata = { title: "About", alternates: { canonical: "/about" } };
@@ -16,11 +17,8 @@ export default function About() {
         </p>
       </div>
       <div className="about-layout">
-        <div className="about-monogram" aria-hidden="true">
-          <span>
-            t3<span className="blue">.</span>
-          </span>
-          <small>IDEAS → SYSTEMS → EXPERIENCES</small>
+        <div className="about-system">
+          <SystemVisual />
         </div>
         <div className="about-copy">
           <h2>{person.tagline}</h2>
@@ -54,10 +52,24 @@ export default function About() {
             </article>
           ))}
         </div>
-        <p className="evidence-caption">
-          Career dates and employer spellings confirmed by the owner during
-          development. Education details are awaiting CV verification.
-        </p>
+      </section>
+      <section className="lab-section" aria-labelledby="education-heading">
+        <Eyebrow>EDUCATION / ACADEMIC FOUNDATION</Eyebrow>
+        <h2 id="education-heading" className="education-heading">
+          Education.
+        </h2>
+        <div className="contact-grid">
+          <article className="contact-card">
+            <span className="micro">BACHELOR’S DEGREE</span>
+            <h3>BSc (Hons) Computer Science</h3>
+            <p>University of Gloucestershire</p>
+          </article>
+          <article className="contact-card">
+            <span className="micro">DIPLOMA</span>
+            <h3>Diploma in Computing</h3>
+            <p>NSBM Green University</p>
+          </article>
+        </div>
       </section>
     </div>
   );

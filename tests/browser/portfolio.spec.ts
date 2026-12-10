@@ -8,6 +8,7 @@ test("local navigation and fragment targets resolve", async ({
   for (const path of [
     "/",
     "/projects",
+    "/products",
     "/projects/distro",
     "/about",
     "/contact",
@@ -23,7 +24,10 @@ test("local navigation and fragment targets resolve", async ({
   }
   for (const href of urls) {
     const url = new URL(href);
-    expect(url.origin).toBe("http://localhost:3000");
+    if (url.origin !== "http://localhost:3000") {
+      expect(href).toBe("https://distro-509019.web.app/app");
+      continue;
+    }
     const response = await request.get(url.pathname);
     expect(response.status(), href).toBe(200);
     if (url.hash)

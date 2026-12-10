@@ -1,3 +1,4 @@
+import { DistroLink } from "@/components/distro-link";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -71,6 +72,15 @@ export default async function ProjectPage({
         </h1>
         <p className="case-subtitle">{project.subtitle}</p>
         <Tags items={project.tags} />
+        {project.kind === "distro" && (
+          <div className="distro-live-link">
+            <DistroLink />
+            <p className="evidence-caption">
+              Owner-provided hosted demo. The interactive example below is a
+              separate portfolio sandbox.
+            </p>
+          </div>
+        )}
       </div>
       <div className="evidence-banner">
         <span className="live-dot" />

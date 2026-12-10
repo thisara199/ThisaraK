@@ -3911,3 +3911,44 @@ html[data-motion="reduced"] *:after {
 .node-data {
   right: 3%;
 }
+.brand-name {
+  display: block;
+  font-size: 11px;
+}
+.brand-name > span {
+  font-size: 9px;
+}
+.about-system {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, #173a7d20, transparent 75%);
+}
+.about-system .system-visual {
+  margin: 0;
+  height: 430px;
+}
+.distro-live-link {
+  margin-top: 18px;
+}
+.product-demo-action {
+  margin-bottom: 28px;
+}
+.products-page .distro-device {
+  max-width: 1000px;
+  margin-inline: auto;
+}
+@media (max-width: 700px) {
+  .about-system .system-visual {
+    height: 355px;
+  }
+}
+.education-heading {
+  font-size: clamp(30px, 3vw, 42px);
+  margin: 18px 0 30px;
+}
+#education-heading + .contact-grid h3 {
+  font-size: 24px;
+  margin: 18px 0 14px;
+  line-height: 1.25;
+}

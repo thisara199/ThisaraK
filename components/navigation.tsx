@@ -7,7 +7,7 @@ import { ArrowUpRight, Menu, X, Pause, Play } from "lucide-react";
 const links = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Products", href: "/#products" },
+  { label: "Products", href: "/products" },
   { label: "Projects", href: "/projects" },
   { label: "Experience", href: "/#experience" },
   { label: "Skills", href: "/#skills" },
@@ -65,10 +65,6 @@ export function Navigation() {
     <header className="site-header">
       <div className="nav-shell">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-mark" aria-hidden="true">
-            t<span>3</span>
-            <i />
-          </span>
           <span className="brand-name">
             THISARA<span>RUPASINGHE</span>
           </span>
