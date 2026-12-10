@@ -2,6 +2,7 @@ import { Eyebrow, ArrowLink } from "@/components/ui";
 import {
   Mail,
   FileText,
+  Download,
   ArrowUpRight,
   Phone,
   MessageCircle,
@@ -63,11 +64,17 @@ export default function Contact() {
           <span className="micro">02 / THE CAREER OVERVIEW</span>
           <h2>The details, on paper.</h2>
           <p>
-            The approved CV has not been supplied yet. In the meantime, the
-            career overview is available on the About page.
+            Download my CV for an overview of my software engineering experience,
+            skills, and education.
           </p>
-          <ArrowLink href="/about">View career overview</ArrowLink>
-          <span className="pending-label">CV download pending</span>
+          <a
+            href="/downloads/Thisara_Senior_Software_Engineer_CV.pdf"
+            download
+            className="button primary"
+          >
+            Download CV (PDF)
+            <Download size={16} aria-hidden="true" />
+          </a>
         </section>
       </div>
       <div className="contact-note">

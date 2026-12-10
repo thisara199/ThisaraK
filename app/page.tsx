@@ -53,9 +53,13 @@ export default function Home() {
             <Link href="#products" className="button primary">
               Explore my work <ArrowUpRight size={17} />
             </Link>
-            <Link href="/contact#cv" className="button subtle">
-              Download CV <Download size={16} />
-            </Link>
+            <a
+              href="/downloads/Thisara_Senior_Software_Engineer_CV.pdf"
+              download
+              className="button subtle"
+            >
+              Download CV <Download size={16} aria-hidden="true" />
+            </a>
           </div>
           <div className="hero-note">
             <span className="live-dot" />
