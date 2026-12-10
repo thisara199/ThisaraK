@@ -1,5 +1,9 @@
 # Content and release approval register
 
+## Contact details supplied by the owner
+
+The owner authorized publishing `thisara199@gmail.com`, phone `+94712232151`, and a WhatsApp chat link for that number. The Contact page now exposes email, call and WhatsApp actions. This supersedes earlier contact-pending notes below. The CV file is still pending; its CTA continues to lead to the CV availability section rather than a fabricated download.
+
 ## BookNest update supplied by the owner
 
 The owner supplied the complete BookNest 1.1 case study, confirmed it is a working early-access Android app, and attached its APK. This supersedes the earlier home-library concept classification below. The public distribution repository is https://github.com/thisara199/BookNest-downloads; it is not the portfolio's Git destination.

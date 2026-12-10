@@ -1,5 +1,11 @@
 import { Eyebrow, ArrowLink } from "@/components/ui";
-import { Mail, FileText, ArrowUpRight } from "lucide-react";
+import {
+  Mail,
+  FileText,
+  ArrowUpRight,
+  Phone,
+  MessageCircle,
+} from "lucide-react";
 export const metadata = {
   title: "Contact",
   alternates: { canonical: "/contact" },
@@ -17,7 +23,7 @@ export default function Contact() {
         <p>
           Good engineering begins with understanding the problem.
           <br />
-          Explore the work while verified contact details are being prepared.
+          Get in touch by email, phone, or WhatsApp.
         </p>
       </div>
       <div className="contact-grid">
@@ -25,11 +31,32 @@ export default function Contact() {
           <Mail size={26} />
           <span className="micro">01 / GET IN TOUCH</span>
           <h2>A direct connection.</h2>
-          <p>
-            Verified email and professional profile links will be added before
-            public release.
-          </p>
-          <span className="pending-label">Contact details pending</span>
+          <p>Have a project or an opportunity in mind? Let’s talk.</p>
+          <div className="contact-methods">
+            <a href="mailto:thisara199@gmail.com">
+              <Mail size={18} aria-hidden="true" />
+              <span>
+                <small>EMAIL</small>thisara199@gmail.com
+              </span>
+            </a>
+            <a href="tel:+94712232151">
+              <Phone size={18} aria-hidden="true" />
+              <span>
+                <small>PHONE</small>+94 71 223 2151
+              </span>
+            </a>
+            <a
+              className="button primary"
+              href="https://wa.me/94712232151"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              Chat on WhatsApp
+              <ArrowUpRight size={16} aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </section>
         <section className="contact-card" id="cv">
           <FileText size={26} />

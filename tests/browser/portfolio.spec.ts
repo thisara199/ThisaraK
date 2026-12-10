@@ -28,6 +28,9 @@ test("local navigation and fragment targets resolve", async ({
       expect([
         "https://distro-509019.web.app/app",
         "https://github.com/thisara199/BookNest-downloads",
+        "mailto:thisara199@gmail.com",
+        "tel:+94712232151",
+        "https://wa.me/94712232151",
       ]).toContain(href);
       continue;
     }
