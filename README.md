@@ -71,7 +71,7 @@ The contact page intentionally does not collect submissions, claim successful de
 
 `POST /api/demo/orders` accepts `reset`, `read` and `reserve` operations. Sessions expire after 30 minutes. Request bodies are limited to 2 KiB and quantities to whole numbers from 1 to 24. The endpoint checks origin and content type, bounds session memory, rejects stale versions, and rate-limits the whole process to 60 requests/minute. It does not trust client-controlled forwarding headers as an identity source.
 
-The compare-and-write operation is synchronous and atomic **inside one Node process**. It is not a distributed database transaction. A session identifier is an unguessable capability to synthetic data, not an authenticated user account. Demo data disappears on restart, and a different server instance will not recognize a session. Use a single process for this demonstration; replace the store, idempotency records and limiter with shared durable infrastructure before multi-instance deployment. Real authentication, role authorization, tenant isolation, native mobile synchronization and reporting remain proposed boundaries.
+On Vercel, compare-and-write operations use atomic Lua scripts in shared Upstash Redis. Local development without Redis configuration retains the synchronous in-memory implementation. A session identifier is an unguessable capability to synthetic data, not an authenticated user account. Hosted session state, idempotency receipts and rate limits are shared across instances and expire automatically. The local memory fallback loses sessions on restart. Vercel refuses to use that fallback if storage is missing. Real authentication, role authorization, tenant isolation, native mobile synchronization and reporting remain proposed boundaries.
 
 The POS is entirely local. Prices and stock are not protected against browser editing, because it is explicitly a sandbox; a commerce backend must recalculate and authorize all operations.
 
@@ -83,12 +83,14 @@ The current static-rendering-compatible CSP allows inline scripts/styles for Nex
 
 ## Deployment
 
-No deployment has been performed or authorized. For an approved deployment:
+Vercel deployment was authorized by the owner. The project is `thisara-k/thisarak`, linked to the portfolio GitHub repository. Upstash Redis is provisioned on the free plan with automatic upgrades disabled. Deployment settings are in `vercel.json`.
+
+To reproduce the deployment:
 
 1. Complete the content/evidence review in `docs/CONTENT_APPROVALS.md`.
 2. Set `SITE_URL` to the verified HTTPS canonical domain. Set `SITE_INDEXABLE=true` only when release is approved; rebuild to update static metadata and robots.
 3. Run the full quality suite. Install dependencies using `npm ci`.
-4. Deploy as a **single-instance Node.js service**, run `npm run build`, then `npm run start`. Provide HTTPS at the reverse proxy. A static export cannot run the demo API; multi-instance/serverless deployments need a shared store first.
+4. Deploy on Vercel with the linked Redis integration, which injects `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Alternatively use `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. A static export cannot run the demo API. A standalone Node service can still use the local memory fallback.
 5. Recheck CSP, canonical URLs, API behavior, link integrity and responsiveness on the deployed origin. Repeat performance testing on clean devices; field INP is not established by this local audit.
 
 `.env.example` contains non-secret configuration only. Keep local `.env` files out of source control.

@@ -73,11 +73,11 @@ export const projects: Project[] = [
     problem:
       "Distribution workflows cross multiple boundaries: field sales, warehouse inventory, invoice preparation and dispatch. An order captured offline cannot assume stock is still available when it reconnects.",
     constraints:
-      "This portfolio uses synthetic stock and an isolated, ephemeral server session. The original project repository, customer permission and deployed architecture have not been supplied.",
+      "This portfolio uses synthetic stock and an isolated, expiring server session. The original project repository, customer permission and deployed architecture have not been supplied.",
     implementation:
-      "The browser queues a sample order while offline. On reconnect, a Next.js route validates the quantity and checks the inventory version in one synchronous server operation. A competing reservation returns a conflict without partially decrementing stock. The accepted reservation can advance through invoice and dispatch steps.",
+      "The browser queues a sample order while offline. On reconnect, a Next.js route validates the quantity and checks the inventory version in one atomic server operation. A competing reservation returns a conflict without partially decrementing stock. The accepted reservation can advance through invoice and dispatch steps.",
     tradeoffs:
-      "Optimistic concurrency makes conflicts visible rather than silently overselling. In-memory sessions are appropriate for this sandbox; a deployed distribution service needs durable database transactions, authenticated roles, tenant isolation and idempotency storage.",
+      "Optimistic concurrency makes conflicts visible rather than silently overselling. The hosted portfolio uses Redis transactions and expiring sessions shared across server instances; local development can use an in-memory store. A business deployment also needs authenticated roles, tenant isolation and durable operational records.",
     testing:
       "Unit tests cover stale versions, insufficient stock, duplicate requests, invalid quantities and session expiry. Browser tests exercise the offline-to-conflict-to-resolution journey.",
   },

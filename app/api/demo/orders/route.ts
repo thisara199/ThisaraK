@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { DemoError, demoStore } from "@/lib/demo-store";
-import { limiter } from "@/lib/rate-limit";
+import { DemoError } from "@/lib/demo-store";
+import { hostedDemo, allowDemoRequest } from "@/lib/hosted-demo";
 export const runtime = "nodejs";
 export async function POST(request: NextRequest) {
   const response = (body: unknown, status = 200) =>
@@ -15,16 +15,15 @@ export async function POST(request: NextRequest) {
     return response({ error: "Cross-origin requests are not allowed." }, 403);
   if (!request.headers.get("content-type")?.startsWith("application/json"))
     return response({ error: "Expected application/json." }, 415);
-  // Process-wide backstop: do not trust user-controlled forwarding headers as identity.
-  if (!limiter.allow("demo-api"))
-    return NextResponse.json(
-      { error: "Too many requests. Try again in a minute." },
-      {
-        status: 429,
-        headers: { "Retry-After": "60", "Cache-Control": "no-store" },
-      },
-    );
   try {
+    if (!(await allowDemoRequest()))
+      return NextResponse.json(
+        { error: "Too many requests. Try again in a minute." },
+        {
+          status: 429,
+          headers: { "Retry-After": "60", "Cache-Control": "no-store" },
+        },
+      );
     const reader = request.body?.getReader();
     if (!reader) return response({ error: "Request body is required." }, 400);
     let size = 0;
@@ -42,9 +41,10 @@ export async function POST(request: NextRequest) {
     const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
     if (!body || typeof body !== "object" || Array.isArray(body))
       return response({ error: "Expected a JSON object." }, 400);
-    if (body.action === "reset") return response(demoStore.create(), 201);
+    if (body.action === "reset")
+      return response(await hostedDemo.create(), 201);
     if (body.action === "read" && typeof body.sessionId === "string")
-      return response(demoStore.read(body.sessionId));
+      return response(await hostedDemo.read(body.sessionId));
     if (
       body.action !== "reserve" ||
       typeof body.sessionId !== "string" ||
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
         400,
       );
     return response(
-      demoStore.reserve(
+      await hostedDemo.reserve(
         body.sessionId,
         body.quantity,
         body.version,

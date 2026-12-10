@@ -1,5 +1,9 @@
 # Validation report
 
+## Vercel preparation update
+
+The hosted API now uses shared Upstash Redis for expiring sessions, atomic stock reservations, idempotency records and rate limits. This supersedes the single-process deployment limitation documented in the original report below. Vercel fails closed if storage credentials are missing; local development retains the memory fallback. Sixteen tests passed including two opt-in real-Redis integration tests for concurrent writers, duplicate retries, stock limits and session isolation. Run these with `RUN_REDIS_TESTS=1` and a local ignored `.env.local` containing the integration credentials. No Android tests were rerun.
+
 Validation date: 9 December 2026. Local Windows environment, Node.js 24, npm, Next.js production build. This document distinguishes tested behavior from publication readiness.
 
 ## Automated checks

@@ -48,7 +48,7 @@ const nodes = [
     title: "Business rules belong here",
     body: "The Distro sandbox uses a Next.js route to validate requests and compare stock versions before reserving units. Duplicate request identifiers return their original result. Competing writes produce a visible conflict.",
     tradeoff:
-      "The synchronous in-memory operation is process-local. Production requires a shared transactional datastore.",
+      "Hosted reservations run atomically in shared Redis; local development can use a process-local store. Business data needs durable records and authorization.",
   },
   {
     id: "storage",
@@ -56,7 +56,7 @@ const nodes = [
     sub: "DURABLE STORE PROPOSED",
     icon: Database,
     title: "One authoritative record",
-    body: "A production design would persist inventory and reservations in a transactional database. Firestore was discussed in the brief but has not been verified against the original Distro repository. This demo uses expiring in-memory sessions.",
+    body: "A production design would persist inventory and reservations in a transactional database. Firestore was discussed in the brief but has not been verified against the original Distro repository. This demo uses expiring Redis sessions when hosted, with an in-memory fallback for local development.",
     tradeoff:
       "Choose data models around consistency and query needs, not just SDK convenience.",
   },
