@@ -63,7 +63,7 @@ export function ProjectGallery() {
         </label>
       </div>
       <p className="gallery-count" role="status">
-        {filtered.length} projects · demonstrations and proposed concepts
+        {filtered.length} projects · apps, demonstrations and proposed concepts
       </p>
       <div className="project-grid">
         {filtered.map((project) => {
@@ -81,11 +81,13 @@ export function ProjectGallery() {
                   0{projects.indexOf(project) + 1}
                 </span>
                 <span className="project-type">
-                  {project.kind === "concept"
-                    ? "PROPOSED CONCEPT"
-                    : project.kind === "web"
-                      ? "TECHNICAL PLAYBOOK"
-                      : "WORKING SANDBOX"}
+                  {project.kind === "android"
+                    ? "EARLY-ACCESS ANDROID APP"
+                    : project.kind === "concept"
+                      ? "PROPOSED CONCEPT"
+                      : project.kind === "web"
+                        ? "TECHNICAL PLAYBOOK"
+                        : "WORKING SANDBOX"}
                 </span>
               </div>
               <div className="project-card-body">

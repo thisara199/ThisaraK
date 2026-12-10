@@ -1,5 +1,13 @@
 # Content and release approval register
 
+## BookNest update supplied by the owner
+
+The owner supplied the complete BookNest 1.1 case study, confirmed it is a working early-access Android app, and attached its APK. This supersedes the earlier home-library concept classification below. The public distribution repository is https://github.com/thisara199/BookNest-downloads; it is not the portfolio's Git destination.
+
+The case study records owner-supplied results (22 unit tests, 10 Android tests, lint and upgrade checks). Those Android checks were not independently rerun in this portfolio workspace. Physical-camera testing still needs device feedback; no adoption or business-impact claims were added.
+
+Approved distribution asset: `public/downloads/BookNest-1.1.0-early-access.apk`, 19,057,384 bytes. SHA-256: `AF60C80B975FCBD3822904D720BAE7FA5568AF6E4836EC8EC2904815C4250301`. The copied asset matches the supplied attachment byte-for-byte. The private Android source and signing key are not included.
+
 Primary source: all eight pages of the supplied portfolio development brief. The source PDF and extracted scratch files are not copied into the public site.
 
 ## Confirmed during development

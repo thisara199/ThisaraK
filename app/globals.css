@@ -3952,3 +3952,12 @@ html[data-motion="reduced"] *:after {
   margin: 18px 0 14px;
   line-height: 1.25;
 }
+
+.case-prose section > p + p {
+  margin-top: 18px;
+}
+.case-prose ul {
+  list-style: disc;
+  padding-left: 22px;
+  margin-block: 20px;
+}

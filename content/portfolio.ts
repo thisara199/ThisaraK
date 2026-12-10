@@ -1,3 +1,4 @@
+import { booknest } from "./booknest";
 export const person = {
   name: "Thisara K Rupasinghe",
   title: "Senior Software Engineer",
@@ -46,7 +47,13 @@ export type Project = {
   subtitle: string;
   description: string;
   tags: string[];
-  kind: "distro" | "pos" | "web" | "concept";
+  kind: "distro" | "pos" | "web" | "concept" | "android";
+  role?: string;
+  outcomes?: string;
+  status?: string;
+  download?: string;
+  features?: string[];
+  implementationNote?: string;
   problem: string;
   constraints: string;
   implementation: string;
@@ -174,26 +181,7 @@ export const projects: Project[] = [
     testing:
       "Proposed checks: stale prices, unavailable variants, invalid quantities and permission boundaries.",
   },
-  {
-    slug: "home-library",
-    name: "Home library",
-    category: "Exploration",
-    subtitle: "A place for every good book.",
-    description:
-      "A proposed personal book catalog with search and collection organization.",
-    tags: ["Search", "Catalog"],
-    kind: "concept",
-    problem:
-      "A personal collection becomes more useful when books are easy to find and organize.",
-    constraints:
-      "Concept scope only; the original application and owner-confirmed status are not available.",
-    implementation:
-      "Proposed design: a structured book catalog, normalized search and accessible empty states.",
-    tradeoffs:
-      "Local search preserves privacy and simplicity; a shared library would require persistence and identity.",
-    testing:
-      "Proposed checks: case-insensitive search, missing metadata, duplicate editions and empty collections.",
-  },
+  booknest,
 ];
 
 export const skills = [

@@ -25,7 +25,10 @@ test("local navigation and fragment targets resolve", async ({
   for (const href of urls) {
     const url = new URL(href);
     if (url.origin !== "http://localhost:3000") {
-      expect(href).toBe("https://distro-509019.web.app/app");
+      expect([
+        "https://distro-509019.web.app/app",
+        "https://github.com/thisara199/BookNest-downloads",
+      ]).toContain(href);
       continue;
     }
     const response = await request.get(url.pathname);
@@ -120,7 +123,7 @@ test("project discovery, empty states and deep links work", async ({
 }) => {
   await page.goto("/projects");
   await page.getByRole("button", { name: "Exploration", exact: true }).click();
-  await expect(page.locator(".project-card")).toHaveCount(4);
+  await expect(page.locator(".project-card")).toHaveCount(3);
   await page
     .getByRole("textbox", { name: "Search projects" })
     .fill("not-a-project");
